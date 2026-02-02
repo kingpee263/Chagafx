@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CHAGAFX — Forex Trading Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="#home">
+      <span class="logo-icon">⟡</span> CHAGA<span class="logo-accent">FX</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav nav-pills gap-2">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#trades">Trades</a></li>
+        <li class="nav-item"><a class="nav-link" href="#patterns">Patterns</a></li>
+        <li class="nav-item"><a class="nav-link" href="#brokers">Brokers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="row align-items-center hero-content">
+      <div class="col-lg-7 hero-text">
+        <p class="hero-tag"><span class="tag-dot"></span> Price Action Trader · Kwekwe, Zimbabwe</p>
+        <h1 class="hero-title">CHAGA<span class="accent">FX</span></h1>
+        <p class="hero-sub">Mastering the markets through <span class="accent">pure price action</span>. 3+ years of consistent performance across synthetic indices and forex pairs.</p>
+        <div class="hero-stats d-flex flex-wrap gap-4 my-4">
+          <div class="stat-box"><span class="stat-num">3+</span><span class="stat-label">Years Trading</span></div>
+          <div class="stat-box"><span class="stat-num">3</span><span class="stat-label">Brokers</span></div>
+          <div class="stat-box"><span class="stat-num">100%</span><span class="stat-label">Price Action</span></div>
+        </div>
+        <div class="hero-buttons d-flex flex-wrap gap-3">
+          <a href="#trades" class="btn btn-primary-glow">View My Trades</a>
+          <a href="https://chat.whatsapp.com/GYqYNLOlRKS0CP0qifkMil?mode=gi_t" target="_blank" class="btn btn-outline-glow">
+            <i class="fab fa-whatsapp"></i> Join Community
+          </a>
+        </div>
+        <div class="hero-social mt-4">
+          <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="social-mini" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@chaga_zw_officiall?_r=1&_t=ZS-93Z59PGxgVV" target="_blank" class="social-mini" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/+263788365877" target="_blank" class="social-mini" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:chagazwoffciall@gmail.com" class="social-mini" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-flex justify-content-center mt-5 mt-lg-0">
+        <div class="profile-card">
+          <div class="profile-ring">
+            <div class="profile-img-wrapper">
+              <img src="chaga.jpg" alt="Chagafx" class="profile-img">
+            </div>
+          </div>
+          <div class="profile-info text-center mt-3">
+            <h3 class="profile-name">CHAGAFX</h3>
+            <p class="profile-loc"><i class="fas fa-map-marker-alt"></i> Kwekwe, Zimbabwe</p>
+            <span class="badge-trader">Price Action Specialist</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRADES — AUTO-ROTATING CAROUSEL ============ -->
+<section id="trades" class="section-dark">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Performance</span>
+      <h2 class="section-title">PAST TRADE <span class="accent">SETUPS</span></h2>
+      <p class="section-desc">Real trades, real results — 20 documented setups auto-rotating every 7 seconds.</p>
+    </div>
+    <div class="carousel-container">
+      <div class="carousel-dots" id="carouselDots"></div>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- 20 cards injected by script.js -->
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-prev" onclick="changeSlide(-1)" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-arrow carousel-next" onclick="changeSlide(1)" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="carousel-progress-wrap"><div class="carousel-progress" id="carouselProgress"></div></div>
+  </div>
+</section>
+
+<!-- ============ CHART PATTERNS ============ -->
+<section id="patterns" class="section-darker">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Education</span>
+      <h2 class="section-title">CHART <span class="accent">PATTERNS</span></h2>
+      <p class="section-desc">Key price action patterns used day-to-day in the Chagafx trading strategy.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="pattern-card"><div class="pattern-icon"><i class="fas fa-arrow-trend-up"></i></div><h5>Breakout Continuation</h5><p>Price breaks a key level with strong momentum then continues after a brief pullback. Entry on the retest of the broken level.</p><div class="pattern-footer"><span class="tag">Bullish</span><span class="tag">Continuation</span></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="pattern-card"><div class="pattern-icon"><i class="fas fa-arrow-trend-down"></i></div><h5>Bearish Engulfing</h5><p>A large bearish candle completely engulfs the previous bullish candle at resistance — a powerful reversal signal.</p><div class="pattern-footer"><span class="tag">Bearish</span><span class="tag">Reversal</span></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="pattern-card"><div class="pattern-icon"><i class="fas fa-rotate"></i></div><h5>Double Bottom / Top</h5><p>Two equal lows or highs forming a W or M shape. The neckline breakout confirms the pattern and triggers entry.</p><div class="pattern-footer"><span class="tag">Both</span><span class="tag">Reversal</span></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="pattern-card"><div class="pattern-icon"><i class="fas fa-flag"></i></div><h5>Flag &amp; Pennant</h5><p>A sharp move followed by a consolidation phase. The breakout in the original direction signals a strong continuation.</p><div class="pattern-footer"><span class="tag">Continuation</span><span class="tag">Flag</span></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="pattern-card"><div class="pattern-icon"><i class="fas fa-chart-line"></i></div><h5>Head &amp; Shoulders</h5><p>Three consecutive peaks where the middle is highest. A neckline break signals a strong bearish reversal.</p><div class="pattern-footer"><span class="tag">Bearish</span><span class="tag">Reversal</span></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="pattern-card"><div class="pattern-icon"><i class="fas fa-bolt"></i></div><h5>Pin Bar / Hammer</h5><p>A single candle with a long wick showing strong rejection. At key levels these signal powerful, high-probability reversals.</p><div class="pattern-footer"><span class="tag">Both</span><span class="tag">Reversal</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BROKERS ============ -->
+<section id="brokers" class="section-dark">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Platforms</span>
+      <h2 class="section-title">BROKERS I <span class="accent">TRADE</span></h2>
+      <p class="section-desc">Trusted brokers — sign up through Chagafx affiliate links below.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      
+      <!-- WELTRADE -->
+      <div class="col-sm-6 col-lg-4">
+        <div class="broker-card">
+          <div class="broker-top weltrade-top"></div>
+          <div class="broker-icon-wrapper">
+            <img src="wel.jpeg" alt="Weltrade" class="broker-logo">
+          </div>
+          <h4 class="broker-name">Weltrade</h4>
+          <p class="broker-type">Synthetic Indices</p>
+          <ul class="broker-features">
+            <li><i class="fas fa-check"></i> Synthetic Index Trading</li>
+            <li><i class="fas fa-check"></i> Competitive Spreads</li>
+            <li><i class="fas fa-check"></i> Fast Execution</li>
+          </ul>
+          <a href="https://track.gowt.me/visit/?bta=40312&brand=weltrade" target="_blank" class="btn btn-broker">
+            Create Weltrade Account <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- DERIV -->
+      <div class="col-sm-6 col-lg-4">
+        <div class="broker-card featured-broker">
+          <div class="broker-top deriv-top"></div>
+          <span class="broker-featured-badge">Recommended</span>
+          <div class="broker-icon-wrapper">
+            <img src="deriv.png" alt="Deriv" class="broker-logo">
+          </div>
+          <h4 class="broker-name">Deriv</h4>
+          <p class="broker-type">Synthetic Indices</p>
+          <ul class="broker-features">
+            <li><i class="fas fa-check"></i> Wide Range of Synthetics</li>
+            <li><i class="fas fa-check"></i> Demo &amp; Real Accounts</li>
+            <li><i class="fas fa-check"></i> Instant Withdrawals</li>
+          </ul>
+          <a href="https://deriv.partners/rx?sidc=D38FB253-C091-4250-9A83-94A4DF445FD4&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU267388" target="_blank" class="btn btn-broker">
+            Sign Up via Chagafx <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- EXNESS -->
+      <div class="col-sm-6 col-lg-4">
+        <div class="broker-card">
+          <div class="broker-top exness-top"></div>
+          <div class="broker-icon-wrapper">
+            <img src="ex.jpeg" alt="Exness" class="broker-logo">
+          </div>
+          <h4 class="broker-name">Exness</h4>
+          <p class="broker-type">Forex Pairs</p>
+          <ul class="broker-features">
+            <li><i class="fas fa-check"></i> Forex Pair Trading</li>
+            <li><i class="fas fa-check"></i> Tight Spreads</li>
+            <li><i class="fas fa-check"></i> Trusted Globally</li>
+          </ul>
+          <a href="https://one.exnesstrack.org/a/8z0p6wpbb3" target="_blank" class="btn btn-broker">
+            Sign Up via Chagafx <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="section-darker">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Knowledge</span>
+      <h2 class="section-title">QUESTIONS &amp; <span class="accent">ANSWERS</span></h2>
+      <p class="section-desc">Common questions about Chagafx's trading approach and experience.</p>
+    </div>
+    <div class="row justify-content-center"><div class="col-lg-8">
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>What trading strategy does Chagafx use?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-answer"><p>Chagafx is a pure <strong>Price Action trader</strong> — no indicators, no oscillators. The strategy is built entirely on reading candlestick patterns, support &amp; resistance levels, market structure, and momentum shifts.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>How long has Chagafx been trading?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-answer"><p>Chagafx has been actively trading forex and synthetic indices for over <strong>3+ years</strong>. Based in <strong>Kwekwe, Zimbabwe</strong>, the journey started with the fundamentals and built up to consistent, profitable trading across Weltrade, Deriv, and Exness.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>Which brokers does Chagafx trade with?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-answer"><p>Chagafx trades across three trusted brokers: <strong>Weltrade</strong> for Synthetic Indices, <strong>Deriv</strong> for Synthetic Indices (a personal favourite), and <strong>Exness</strong> for Forex Pairs.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>Can I join the Chagafx trading community?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-answer"><p>Absolutely! The <strong>Chagafx Community</strong> is open to anyone who wants to learn price action trading. Join the WhatsApp group using the "Join Community" button — a safe space for beginners and experienced traders alike.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>What instruments does Chagafx trade?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-answer"><p>Chagafx trades <strong>Synthetic Indices</strong> on Weltrade and Deriv (V75, Step Index, Boom 100, Crash 300) as well as <strong>Forex Pairs</strong> on Exness (EURUSD, GBPUSD, and other majors).</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section id="newsletter" class="section-newsletter">
+  <div class="newsletter-bg"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center"><div class="col-lg-7 text-center">
+      <div class="newsletter-icon"><i class="fas fa-paper-plane"></i></div>
+      <h2 class="newsletter-title">STAY <span class="accent">UPDATED</span></h2>
+      <p class="newsletter-desc">Subscribe to get Chagafx's latest trade insights, setups, and market analysis delivered to your inbox.</p>
+      <div class="newsletter-form-wrap">
+        <div class="input-group newsletter-input-group">
+          <input type="email" class="form-control newsletter-input" placeholder="Enter your email address..." id="newsletterEmail">
+          <button class="btn btn-newsletter" onclick="subscribeNewsletter()"><i class="fas fa-paper-plane"></i> Subscribe</button>
+        </div>
+        <p class="newsletter-note" id="newsletterMsg"></p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM FEED ============ -->
+<section id="instagram-feed" class="section-dark">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Social</span>
+      <h2 class="section-title">INSTAGRAM <span class="accent">FEED</span></h2>
+      <p class="section-desc">Follow along for the latest setups, analysis and trading content.</p>
+    </div>
+    <div class="row justify-content-center"><div class="col-lg-10">
+      <div class="instagram-grid">
+        <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="insta-tile"><div class="insta-placeholder"><i class="fab fa-instagram"></i><span>View on Instagram</span></div></a>
+        <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="insta-tile"><div class="insta-placeholder"><i class="fas fa-chart-line"></i><span>Trade Setup</span></div></a>
+        <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="insta-tile"><div class="insta-placeholder"><i class="fas fa-eye"></i><span>Analysis</span></div></a>
+        <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="insta-tile"><div class="insta-placeholder"><i class="fas fa-gem"></i><span>Latest Post</span></div></a>
+        <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="insta-tile"><div class="insta-placeholder"><i class="fas fa-bolt"></i><span>Market Update</span></div></a>
+        <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="insta-tile"><div class="insta-placeholder"><i class="fas fa-fire"></i><span>Hot Take</span></div></a>
+      </div>
+      <div class="text-center mt-4">
+        <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="btn btn-outline-glow"><i class="fab fa-instagram"></i> Follow @chaga_zw_officiall</a>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section-darker">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Connect</span>
+      <h2 class="section-title">CONTACT <span class="accent">CHAGAFX</span></h2>
+      <p class="section-desc">Have questions, want to collaborate, or just want to say hi? Drop a message.</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-5 mb-5 mb-lg-0">
+        <div class="contact-info-card"><div class="contact-info-icon"><i class="fab fa-instagram"></i></div><div><h6 class="contact-info-label">Instagram</h6><a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank" class="contact-info-value">@chaga_zw_officiall</a></div></div>
+        <div class="contact-info-card"><div class="contact-info-icon"><i class="fab fa-tiktok"></i></div><div><h6 class="contact-info-label">TikTok</h6><a href="https://www.tiktok.com/@chaga_zw_officiall?_r=1&_t=ZS-93Z59PGxgVV" target="_blank" class="contact-info-value">@chaga_zw_officiall</a></div></div>
+        <div class="contact-info-card"><div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div><div><h6 class="contact-info-label">WhatsApp</h6><a href="https://wa.me/+263788365877" target="_blank" class="contact-info-value">+263 788 365 877</a></div></div>
+        <div class="contact-info-card"><div class="contact-info-icon"><i class="fas fa-envelope"></i></div><div><h6 class="contact-info-label">Email</h6><a href="mailto:chagazwoffciall@gmail.com" class="contact-info-value">chagazwoffciall@gmail.com</a></div></div>
+        <div class="contact-info-card"><div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div><div><h6 class="contact-info-label">Location</h6><span class="contact-info-value">Kwekwe, Zimbabwe</span></div></div>
+        <a href="https://chat.whatsapp.com/GYqYNLOlRKS0CP0qifkMil?mode=gi_t" target="_blank" class="btn btn-join-group w-100 mt-3">
+          <i class="fab fa-whatsapp"></i> Join Chagafx Community Group
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="contact-form-wrap">
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label contact-label">Your Name</label><input type="text" class="form-control contact-input" id="contactName" placeholder="John Doe" required></div>
+              <div class="col-md-6"><label class="form-label contact-label">Your Email</label><input type="email" class="form-control contact-input" id="contactEmail" placeholder="john@email.com" required></div>
+              <div class="col-12"><label class="form-label contact-label">Phone (Optional)</label><input type="tel" class="form-control contact-input" id="contactPhone" placeholder="+263 xxx xxx xxx"></div>
+              <div class="col-12">
+                <label class="form-label contact-label">Subject</label>
+                <select class="form-select contact-input" id="contactSubject" required>
+                  <option value="" disabled selected>Select a subject</option>
+                  <option value="trade-question">Trade Question</option>
+                  <option value="community">About the Community</option>
+                  <option value="collaboration">Collaboration</option>
+                  <option value="broker">Broker Information</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="col-12"><label class="form-label contact-label">Your Message</label><textarea class="form-control contact-input" id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea></div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary-glow w-100"><i class="fas fa-paper-plane"></i> Send Message</button>
+                <p class="contact-note" id="contactMsg"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="main-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <h5 class="footer-brand">CHAGA<span class="accent">FX</span></h5>
+        <p class="footer-desc">Price Action Trader based in Kwekwe, Zimbabwe. Trading synthetic indices and forex pairs for 3+ years with consistency and discipline.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/chaga_zw_officiall?igsh=N2Q0aWFjZmRocnVs&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@chaga_zw_officiall?_r=1&_t=ZS-93Z59PGxgVV" target="_blank"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/+263788365877" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:chagazwoffciall@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#trades">Trades</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#brokers">Brokers</a></li></ul>
+      </div>
+      <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+        <h6 class="footer-heading">More</h6>
+        <ul class="footer-links"><li><a href="#faq">FAQ</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#instagram-feed">Instagram</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-heading">Get In Touch</h6>
+        <p class="footer-contact-item"><i class="fas fa-envelope"></i> chagazwoffciall@gmail.com</p>
+        <p class="footer-contact-item"><i class="fab fa-whatsapp"></i> +263 788 365 877</p>
+        <p class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Kwekwe, Zimbabwe</p>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="text-center">
+      <p class="footer-copy">© 2026 CHAGAFX. All Rights Reserved. · Developed by <a href="https://wa.me/+263784675105" target="_blank" class="kingpee-link">Kingpee</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
